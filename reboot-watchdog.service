@@ -1,0 +1,19 @@
+[Unit]
+Description=Reboot 192.168.1.132 if 192.168.1.140 is unreachable
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=TARGET=192.168.1.140
+Environment=ROUTER=192.168.1.132
+Environment=ROUTER_USER=admin
+Environment=ROUTER_PASS=admin
+Environment=CHECKS=3
+Environment=INTERVAL=2
+Environment=COOLDOWN=300
+Environment=REBOOT_SCRIPT=/opt/reboot-watchdog/reboot-wpa2220.sh
+Environment=STATE_DIR=/var/lib/reboot-watchdog
+ExecStart=/opt/reboot-watchdog/watchdog.sh
+StandardOutput=journal
+StandardError=journal

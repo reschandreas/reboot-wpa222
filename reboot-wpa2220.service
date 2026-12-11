@@ -12,8 +12,8 @@ Environment=ROUTER_PASS=admin
 Environment=CHECKS=3
 Environment=INTERVAL=2
 Environment=COOLDOWN=300
-Environment=REBOOT_SCRIPT=/opt/reboot-watchdog/reboot-wpa2220.sh
-Environment=STATE_DIR=/var/lib/reboot-watchdog
-ExecStart=/opt/reboot-watchdog/watchdog.sh
+Environment=REBOOT_SCRIPT=/opt/reboot-wpa2220/reboot-wpa2220.sh
+Environment=STATE_DIR=/var/lib/reboot-wpa2220
+ExecStart=/opt/reboot-wpa2220/watchdog.sh
 StandardOutput=journal
 StandardError=journal

@@ -1,4 +1,4 @@
-# reboot-watchdog
+# reboot-wpa2220
 
 A small, self-contained watchdog for Linux servers: if a monitored host
 (`192.168.1.140` by default) becomes unreachable, it reboots a TP-Link
@@ -15,7 +15,7 @@ occasionally hangs and takes the monitored server with it.
 2. If it is unreachable, it invokes `reboot-wpa2220.sh`, which sends the
    reboot request to the extender's `SysRebootRpm` endpoint.
 3. A cooldown prevents reboot loops. State is stored under
-   `/var/lib/reboot-watchdog`.
+   `/var/lib/reboot-wpa2220`.
 
 A systemd timer runs the watchdog once a minute (and 60s after boot).
 
@@ -29,12 +29,12 @@ A systemd timer runs the watchdog once a minute (and 60s after boot).
 ## Install
 
 ```bash
-git clone https://github.com/<you>/reboot-watchdog.git
-cd reboot-watchdog
+git clone https://github.com/<you>/reboot-wpa2220.git
+cd reboot-wpa2220
 sudo ./install.sh
 ```
 
-`install.sh` copies the scripts to `/opt/reboot-watchdog`, installs the
+`install.sh` copies the scripts to `/opt/reboot-wpa2220`, installs the
 systemd units, and enables the timer.
 
 ## Configuration
@@ -51,22 +51,22 @@ All options are environment variables (also set in the systemd unit):
 | `INTERVAL` | `2` | Seconds between probes |
 | `COOLDOWN` | `300` | Seconds to wait after a reboot |
 | `REBOOT_SCRIPT` | auto | Path to `reboot-wpa2220.sh` |
-| `STATE_DIR` | `/var/lib/reboot-watchdog` | Where cooldown state is stored |
+| `STATE_DIR` | `/var/lib/reboot-wpa2220` | Where cooldown state is stored |
 | `LOG_FILE` | (stdout/journal) | Optional log file |
 | `DRY_RUN` | `0` | `1` = print actions, do nothing |
 
 Manual run:
 
 ```bash
-DRY_RUN=1 sudo /opt/reboot-watchdog/watchdog.sh
+DRY_RUN=1 sudo /opt/reboot-wpa2220/watchdog.sh
 ```
 
 ## Uninstall
 
 ```bash
-sudo systemctl disable --now reboot-watchdog.timer
-sudo rm -rf /opt/reboot-watchdog /var/lib/reboot-watchdog
-sudo rm /etc/systemd/system/reboot-watchdog.{service,timer}
+sudo systemctl disable --now reboot-wpa2220.timer
+sudo rm -rf /opt/reboot-wpa2220 /var/lib/reboot-wpa2220
+sudo rm /etc/systemd/system/reboot-wpa2220.{service,timer}
 sudo systemctl daemon-reload
 ```
 

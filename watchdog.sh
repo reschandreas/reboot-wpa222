@@ -29,7 +29,7 @@ COOLDOWN="${COOLDOWN:-300}"
 REBOOT_SCRIPT="${REBOOT_SCRIPT:-$(dirname "$0")/reboot-wpa2220.sh}"
 LOG_FILE="${LOG_FILE:-}"
 DRY_RUN="${DRY_RUN:-0}"
-STATE_DIR="${STATE_DIR:-/var/lib/reboot-watchdog}"
+STATE_DIR="${STATE_DIR:-/var/lib/reboot-wpa2220}"
 STATE_FILE="${STATE_DIR}/last_reboot"
 
 log() {

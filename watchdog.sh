@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# watchdog.sh — If 192.168.1.140 is not reachable, reboot 192.168.1.132.
+# watchdog.sh — If 192.0.2.140 is not reachable, reboot 192.0.2.132.
 #
 # Designed to run on a Linux server (systemd timer/cron). Calls the existing
 # reboot-wpa2220.sh to perform the actual reboot of the powerline extender.
 #
 # Environment / flags:
-#   TARGET=192.168.1.140        host to monitor
-#   ROUTER=192.168.1.132        host to reboot
+#   TARGET=192.0.2.140        host to monitor
+#   ROUTER=192.0.2.132        host to reboot
 #   ROUTER_USER=admin            router credentials
 #   ROUTER_PASS=admin
 #   CHECKS=3                    number of probe attempts before declaring down
@@ -19,8 +19,8 @@
 
 set -euo pipefail
 
-TARGET="${TARGET:-192.168.1.140}"
-ROUTER="${ROUTER:-192.168.1.132}"
+TARGET="${TARGET:-192.0.2.140}"
+ROUTER="${ROUTER:-192.0.2.132}"
 ROUTER_USER="${ROUTER_USER:-admin}"
 ROUTER_PASS="${ROUTER_PASS:-admin}"
 CHECKS="${CHECKS:-3}"

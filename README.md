@@ -1,8 +1,8 @@
 # reboot-wpa2220
 
 A small, self-contained watchdog for Linux servers: if a monitored host
-(`192.168.1.140` by default) becomes unreachable, it reboots a TP-Link
-TL-WPA2220 powerline extender (`192.168.1.132` by default) via its web
+(`192.0.2.140` by default) becomes unreachable, it reboots a TP-Link
+TL-WPA2220 powerline extender (`192.0.2.132` by default) via its web
 interface, so the downstream network comes back on its own.
 
 Originally built for a home/office setup where the powerline extender
@@ -39,12 +39,16 @@ systemd units, and enables the timer.
 
 ## Configuration
 
+> **Note:** The default IP addresses are `192.0.2.x` (RFC 5737 TEST-NET
+> documentation ranges) so the repository ships no real addresses. Override
+> `TARGET` and `ROUTER` (and credentials) with your actual values.
+
 All options are environment variables (also set in the systemd unit):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TARGET` | `192.168.1.140` | Host to monitor |
-| `ROUTER` | `192.168.1.132` | Host to reboot |
+| `TARGET` | `192.0.2.140` | Host to monitor |
+| `ROUTER` | `192.0.2.132` | Host to reboot |
 | `ROUTER_USER` | `admin` | Extender web UI user |
 | `ROUTER_PASS` | `admin` | Extender web UI password |
 | `CHECKS` | `3` | Probe attempts before declaring down |

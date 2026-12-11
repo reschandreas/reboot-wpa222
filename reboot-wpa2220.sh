@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
 # reboot-wpa2220.sh — Reboot the TP-Link TL-WPA2220 powerline extender
-# at http://192.168.1.132/ (and compatible TP-Link "SysRebootRpm" firmware).
+# at http://192.0.2.132/ (and compatible TP-Link "SysRebootRpm" firmware).
 #
 # Usage:
-#   ./reboot-wpa2220.sh                 # reboot 192.168.1.132 with admin/admin
+#   ./reboot-wpa2220.sh                 # reboot 192.0.2.132 with admin/admin
 #   ./reboot-wpa2220.sh -u myuser -p mypass
 #   HOST=192.168.1.50 USER=admin PASS=secret ./reboot-wpa2220.sh
 #
@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-HOST="${HOST:-192.168.1.132}"
+HOST="${HOST:-192.0.2.132}"
 USER="${USER:-admin}"
 PASS="${PASS:-admin}"
 PORT="${PORT:-80}"
